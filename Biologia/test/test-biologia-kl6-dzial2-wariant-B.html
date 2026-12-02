@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprawdzian (wariant B) – Od parzydełkowców do pierścienic (biologia kl. 6)</title>
+<style>
+:root{--bg:#f3f8f4;--card:#fff;--ink:#1f2d27;--muted:#5d6f66;--line:#d6e4da;--accent:#2f8f5b;--soft:#e2f3e8;--true:#2f8f5b;--false:#c0453a;--true-soft:#e3f5ea;--false-soft:#fbe7e4;--sc:#b3531f;--sc-soft:#fdf0e6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:1.55rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+h2{font-size:1.1rem;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:.95rem;color:var(--ink)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn{border:0;border-radius:12px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer;background:var(--accent);color:#fff}
+.btn.ghost{background:var(--soft);color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 16px}
+.progress div{height:100%;background:var(--accent);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;flex-wrap:wrap;gap:6px}
+.badge{display:inline-block;font-size:.8rem;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--soft);color:var(--accent)}
+.badge.sc{background:var(--sc-soft);color:var(--sc)}
+.q{font-size:1.2rem;font-weight:600;margin:10px 0 18px}
+.answers{display:grid;gap:10px}
+.ans{font:inherit;font-size:1.02rem;text-align:left;padding:12px 14px;border-radius:14px;cursor:pointer;border:2px solid var(--line);background:#fff;color:var(--ink);display:flex;gap:12px;align-items:center}
+.ans:not(:disabled):hover{border-color:var(--accent);background:var(--soft)}
+.ans .let{flex:none;width:30px;height:30px;border-radius:8px;background:var(--soft);color:var(--accent);font-weight:800;display:grid;place-items:center}
+.ans:disabled{cursor:default;opacity:.5}
+.ans.right{opacity:1;border-color:var(--true);background:var(--true-soft)}
+.ans.wrong{opacity:1;border-color:var(--false);background:var(--false-soft)}
+.fb{margin-top:16px;border-radius:12px;padding:14px;display:none}
+.fb.ok{display:block;background:var(--true-soft);border-left:5px solid var(--true)}
+.fb.bad{display:block;background:var(--false-soft);border-left:5px solid var(--false)}
+.fb b{display:block;margin-bottom:4px}
+.big{font-size:3rem;font-weight:800;margin:6px 0;color:var(--accent)}
+.mist{border-top:1px solid var(--line);padding:12px 0}
+.mist:first-child{border-top:0}
+.ok{color:var(--true);font-weight:700}.bad{color:var(--false);font-weight:700}
+.small{font-size:.9rem;color:var(--muted)}
+.hidden{display:none!important}
+#print{display:none}
+@media print{
+  body{background:#fff;font:12.5px/1.4 system-ui,sans-serif}
+  .wrap{display:none}
+  #print{display:block}
+  .pq{break-inside:avoid;margin:0 0 10px}
+  .pq ol{list-style:upper-alpha;margin:3px 0 0;padding-left:26px}
+  .phead{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:12px}
+  .key{break-before:page}
+  .key table{border-collapse:collapse}
+  .key td,.key th{border:1px solid #888;padding:3px 8px;text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🪱 Sprawdzian: Od parzydełkowców do pierścienic</h1>
+  <p class="sub" id="variantInfo"></p>
+
+  <!-- START -->
+  <section id="start">
+    <div class="card">
+      <h2>1. Wybierz tematy</h2>
+      <div class="chips" id="lessonChips"></div>
+    </div>
+    <div class="card">
+      <h2>2. Ile pytań?</h2>
+      <div class="chips" id="countChips">
+        <button class="chip" data-v="10">10</button>
+        <button class="chip on" data-v="20">20 (sprawdzian)</button>
+        <button class="chip" data-v="30">30</button>
+        <button class="chip" data-v="999">Wszystkie</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row">
+        <button class="btn" id="go">▶ Rozwiąż test</button>
+        <button class="btn ghost" id="printBtn">🖨 Drukuj sprawdzian + klucz</button>
+        <span class="small" id="avail"></span>
+      </div>
+      <p class="small" style="margin:12px 0 0">Klawisze: A/B/C/D lub 1–4 – odpowiedź, Enter – dalej. Wydruk losuje pytania z wybranych tematów; klucz odpowiedzi jest na osobnej stronie.</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="card">
+      <div class="meta"><span id="qnum"></span><span id="qscore"></span></div>
+      <div class="progress"><div id="bar"></div></div>
+      <span class="badge" id="qlesson"></span>
+      <p class="q" id="qtext"></p>
+      <div class="answers" id="answers"></div>
+      <div class="fb" id="fb"></div>
+      <div class="row" style="margin-top:16px;justify-content:space-between">
+        <button class="btn ghost" id="quit">Zakończ</button>
+        <button class="btn" id="next" disabled>Dalej ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <div class="card" style="text-align:center">
+      <div class="small">Twój wynik</div>
+      <div class="big" id="rScore"></div>
+      <div style="font-size:1.2rem;font-weight:700" id="rGrade"></div>
+      <p id="rMsg"></p>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="again">Nowy test</button>
+        <button class="btn ghost" id="retryBad">Popraw błędy</button>
+      </div>
+    </div>
+    <div class="card"><h2>Wynik w tematach</h2><div id="perLesson"></div></div>
+    <div class="card" id="mistCard"><h2>Twoje błędy – przeczytaj wyjaśnienia</h2><div id="mist"></div></div>
+  </section>
+</div>
+
+<div id="print"></div>
+
+<script>
+const VARIANT='B'; // A = cały materiał, B = bez materiału oznaczonego nożyczkami (✂)
+
+const LESSONS={1:'Parzydełkowce',2:'Płazińce',3:'Nicienie',4:'Pierścienice',5:'Porównanie grup'};
+/* Każde pytanie: l – temat, s – materiał ✂ (poza programem), q – pytanie,
+   o – odpowiedzi (PIERWSZA jest poprawna; kolejność jest losowana), e – wyjaśnienie */
+const BANK=[
+// ---------- 1. PARZYDEŁKOWCE (✂) ----------
+{l:1,s:1,q:'Parzydełkowce żyją głównie:',o:['w wodach słonych','w wodach słodkich','w glebie i ściółce','w jelicie cienkim kręgowców'],e:'Parzydełkowce żyją w środowisku wodnym, głównie w wodach słonych.'},
+{l:1,s:1,q:'Komórki parzydełkowe służą parzydełkowcom do:',o:['ataku lub obrony','oddychania','wchłaniania pokarmu całą powierzchnią ciała','przyczepiania się do żywiciela'],e:'Komórki parzydełkowe służą do ataku lub obrony.'},
+{l:1,s:1,q:'Otwór gębowy parzydełkowców prowadzi do:',o:['jamy chłonąco-trawiącej','jelita cienkiego','uchyłków magazynujących krew','gardzieli wysuwanej z ciała'],e:'Do jamy chłonąco-trawiącej prowadzi otwór gębowy otoczony ramionami lub czułkami.'},
+{l:1,s:1,q:'Parzydełkowce NIE mają:',o:['szczecinek','komórek parzydełkowych','jamy chłonąco-trawiącej','czułków lub ramion'],e:'Szczecinki mają pierścienice, nie parzydełkowce.'},
+{l:1,s:1,q:'Meduza ma ciało:',o:['parasolowate lub dzwonowate','workowate','nitkowate','zbudowane z segmentów'],e:'Polip jest workowaty, meduza – parasolowata lub dzwonowata.'},
+{l:1,s:1,q:'Które zdanie dotyczy polipa?',o:['Jest przytwierdzony do podłoża za pomocą stopy.','Unosi się swobodnie w wodzie i pływa dzięki skurczom ciała.','Ma otwór gębowy po spodniej stronie ciała.','Ma bardzo grubą warstwę galaretowatej substancji.'],e:'Polip jest przytwierdzony stopą; pozostałe cechy opisują meduzę.'},
+{l:1,s:1,q:'Która cecha odróżnia meduzę od polipa?',o:['Żyje jako pojedynczy osobnik i nie tworzy kolonii.','Ma otwór gębowy po górnej stronie ciała.','Ma cienką warstwę galaretowatej substancji.','Może tworzyć kolonie.'],e:'Meduza żyje pojedynczo, polip może tworzyć kolonie.'},
+{l:1,s:1,q:'U meduzy otwór gębowy znajduje się:',o:['po spodniej stronie ciała','po górnej stronie ciała','na końcu stopy','na boku ciała'],e:'Polip – po górnej stronie, meduza – po spodniej stronie ciała.'},
+
+// ---------- 2. PŁAZIŃCE ----------
+{l:2,q:'Płazińce nazywamy również:',o:['robakami płaskimi','robakami nitkowatymi','robakami segmentowanymi','jamochłonami'],e:'Ciało płazińców jest długie i spłaszczone – stąd nazwa „robaki płaskie”.'},
+{l:2,q:'Zdecydowana większość płazińców to:',o:['pasożyty żyjące w narządach wewnętrznych kręgowców','drapieżniki żyjące w morzach','destruenty żyjące w glebie','zwierzęta odżywiające się bakteriami w occie'],e:'Większość płazińców to pasożyty, np. tasiemce w jelicie cienkim.'},
+{l:2,q:'Płazińcem, który NIE jest pasożytem, jest:',o:['wypławek','tasiemiec uzbrojony','tasiemiec nieuzbrojony','owsik ludzki'],e:'Wypławki to drapieżniki żyjące głównie w wodzie. Owsik to nicień.'},
+{l:2,q:'Płazińce niepasożytnicze, np. wypławki, żyją głównie:',o:['w środowisku wodnym','w glebie','w jelicie cienkim człowieka','w mięśniach świni'],e:'Płazińce, które nie są pasożytami, żyją głównie w środowisku wodnym.'},
+{l:2,q:'Rzęski na nabłonku wypławków:',o:['ułatwiają poruszanie się w wodzie','chronią przed strawieniem w jelicie żywiciela','służą do przyczepiania się do żywiciela','służą do nacinania skóry ofiary'],e:'U płazińców niepasożytniczych nabłonek ma rzęski ułatwiające pływanie.'},
+{l:2,q:'Śluz wytwarzany przez nabłonek płazińców:',o:['chroni ciało przed urazami i zmniejsza opór wody','trawi pokarm poza ciałem','magazynuje krew żywiciela','tworzy siodełko'],e:'Śluz chroni ciało przed urazami oraz zmniejsza opór wody podczas ruchu.'},
+{l:2,q:'Wypławki chwytają ofiary za pomocą:',o:['silnie umięśnionej gardzieli wysuwanej z ciała','przyssawek i haczyków','szczęk w przedniej przyssawce','komórek parzydełkowych'],e:'Wypławki to drapieżniki, które wysuwają z ciała umięśnioną gardziel.'},
+{l:2,q:'Dlaczego wypławki mają oczy, a tasiemce – nie?',o:['Wypławki aktywnie polują w wodzie, a tasiemce żyją w ciemnym jelicie.','Tasiemce są za długie, żeby mieć oczy.','Oczy tasiemców zastępują haczyki.','Wypławki żyją w glebie, gdzie oczy są potrzebne.'],e:'Drapieżnik musi znaleźć ofiarę; pasożyt w jelicie nie potrzebuje wzroku.'},
+{l:2,q:'Tasiemce pobierają pokarm:',o:['wchłaniając go całą powierzchnią ciała','za pomocą wysuwanej gardzieli','przez otwór gębowy ze szczękami','zjadając bakterie'],e:'Tasiemce wchłaniają składniki odżywcze całą powierzchnią ciała.'},
+{l:2,q:'Dorosły tasiemiec uzbrojony żyje w:',o:['jelicie cienkim człowieka','jelicie grubym człowieka','mięśniach świni','płucach człowieka'],e:'Dorosłe tasiemce żyją w jelicie cienkim. W mięśniach świni są wągry (larwy).'},
+{l:2,q:'Ciało dorosłego tasiemca składa się z:',o:['główki, szyjki i dużej liczby członów','głowy, siodełka i segmentów','dwóch przyssawek i segmentów bez szczecinek','parasola i ramion'],e:'Ciało tasiemca: główka, szyjka oraz duża liczba członów.'},
+{l:2,q:'Szyjka tasiemca:',o:['nieustannie wytwarza nowe człony, co umożliwia wzrost','zawiera kilkadziesiąt tysięcy jaj','służy do przyczepiania się do jelita','chroni przed enzymami trawiennymi'],e:'Szyjka stale wytwarza nowe człony – dzięki temu tasiemiec rośnie.'},
+{l:2,q:'Główka tasiemca uzbrojonego ma:',o:['cztery przyssawki i wieniec haczyków','cztery przyssawki bez haczyków','dwie przyssawki i szczęki','dwie pary oczu i czułki'],e:'Narządy czepne tasiemca uzbrojonego to 4 przyssawki i wieniec haczyków.'},
+{l:2,q:'Czym główka tasiemca nieuzbrojonego różni się od główki tasiemca uzbrojonego?',o:['Nie ma haczyków.','Nie ma przyssawek.','Ma oczy.','Ma szczęki.'],e:'Tasiemiec nieuzbrojony ma 4 przyssawki, ale nie ma haczyków.'},
+{l:2,q:'Tasiemiec uzbrojony osiąga długość około:',o:['2 m','2 mm','20 cm','35 cm'],e:'Tasiemiec uzbrojony ma ok. 2 m, a nieuzbrojony jest prawie 4 razy dłuższy.'},
+{l:2,q:'Tasiemiec nieuzbrojony w porównaniu z uzbrojonym jest:',o:['prawie cztery razy dłuższy','dwa razy krótszy','tej samej długości','dziesięć razy krótszy'],e:'Tasiemiec nieuzbrojony jest prawie cztery razy dłuższy od uzbrojonego.'},
+{l:2,q:'Nabłonek pokrywający ciało tasiemca chroni go przed:',o:['działaniem enzymów trawiennych żywiciela','wysuszeniem na lądzie','drapieżnikami w wodzie','zbyt niską temperaturą'],e:'Nabłonek (bez rzęsek) chroni tasiemca przed strawieniem w jelicie.'},
+{l:2,q:'Dojrzałe człony tasiemca mają męskie i żeńskie narządy rozrodcze. Dzięki temu:',o:['nawet pojedynczy osobnik może się rozmnażać płciowo','tasiemiec może żyć bez żywiciela','tasiemiec szybciej się porusza','tasiemiec nie musi wytwarzać jaj'],e:'Obecność obu rodzajów narządów rozrodczych pozwala rozmnażać się nawet jednemu tasiemcowi.'},
+{l:2,q:'Najstarsze człony tasiemca zawierają:',o:['po kilkadziesiąt tysięcy jaj','po kilka jaj','dorosłe tasiemce','wągry'],e:'Ogromna liczba jaj zwiększa szanse potomstwa na przeżycie.'},
+{l:2,q:'Która cecha NIE jest przystosowaniem tasiemca do pasożytniczego trybu życia?',o:['Obecność oczu i rzęsek.','Narządy czepne – przyssawki i haczyki.','Wytwarzanie dużej ilości jaj.','Nabłonek chroniący przed enzymami trawiennymi.'],e:'Tasiemce nie mają oczu ani rzęsek – mają je wypławki.'},
+{l:2,q:'Wybierz przystosowanie tasiemca do życia w jelicie:',o:['wydłużony kształt ciała dopasowany do jelita cienkiego','gruby oskórek pokryty śluzem','pęki szczecinek po bokach ciała','umięśniona gardziel'],e:'Kształt tasiemca jest dopasowany do kształtu jelita cienkiego.'},
+{l:2,q:'Wągier to:',o:['larwa tasiemca w postaci pęcherzyka z płynem i główką tasiemca','dorosła postać tasiemca','jajo glisty ludzkiej','najstarszy człon tasiemca'],e:'Wągier – larwa tasiemców; pęcherzyk z płynem, w którym jest główka.'},
+{l:2,q:'Żywiciel pośredni to organizm, w którym żyją:',o:['larwy pasożyta','dorosłe pasożyty','tylko jaja pasożyta','pasożyty zewnętrzne'],e:'Pośredni – larwy; ostateczny – dorosłe pasożyty.'},
+{l:2,q:'Organizm, w którym żyją dorosłe pasożyty, nazywamy:',o:['żywicielem ostatecznym','żywicielem pośrednim','destruentem','drapieżnikiem'],e:'Żywiciel ostateczny to organizm, w którym przebywają dorosłe pasożyty.'},
+{l:2,q:'Żywicielem pośrednim tasiemca uzbrojonego jest:',o:['świnia','krowa','człowiek','ryba'],e:'Tasiemiec uzbrojony – świnia, tasiemiec nieuzbrojony – krowa.'},
+{l:2,q:'Żywicielem pośrednim tasiemca nieuzbrojonego jest:',o:['krowa','świnia','człowiek','dzik'],e:'Tasiemiec nieuzbrojony rozwija się jako wągier w mięśniach krowy.'},
+{l:2,q:'Żywicielem ostatecznym tasiemca uzbrojonego i nieuzbrojonego jest:',o:['człowiek','świnia','krowa','szczur'],e:'Dla obu gatunków żywicielem ostatecznym jest człowiek.'},
+{l:2,q:'Rozwój tasiemców wymaga:',o:['dwóch żywicieli – pośredniego i ostatecznego','tylko jednego żywiciela','wody i gleby','braku żywiciela'],e:'Rozwój tasiemców jest związany ze zmianą żywiciela.'},
+{l:2,q:'Człowiek zaraża się tasiemcem uzbrojonym przez:',o:['zjedzenie surowego lub niedogotowanego mięsa świni z wągrami','połknięcie jaj tasiemca z brudnych rąk','picie nieprzegotowanej wody','ukąszenie przez pijawkę'],e:'Zarażenie następuje po zjedzeniu mięsa świni zawierającego wągry.'},
+{l:2,q:'Człowiek może zarazić się tasiemcem nieuzbrojonym, jedząc:',o:['surowe lub niedogotowane mięso krowy z wągrami','niedomyte warzywa','surowe mięso dzika z larwami włośnia','ryby z pijawkami'],e:'Tasiemiec nieuzbrojony – mięso krowy z wągrami.'},
+{l:2,q:'W którym miejscu ciała świni rozwijają się wągry tasiemca uzbrojonego?',o:['w mięśniach','w jelicie cienkim','w płucach','w skórze'],e:'Świnia zjada człony z jajami, a w jej mięśniach rozwijają się wągry.'},
+{l:2,q:'Najstarsze człony tasiemca z jajami trafiają do środowiska:',o:['wraz z kałem człowieka','przez skórę człowieka','z wydychanym powietrzem','z krwią'],e:'Człony odrywają się i z kałem trafiają do środowiska zewnętrznego.'},
+{l:2,q:'Jak zapobiegać tasiemczycy?',o:['Jeść mięso przebadane przez weterynarza i unikać surowego mięsa.','Obcinać krótko paznokcie.','Myć zabawki wynoszone na podwórko.','Nie kąpać się w jeziorach.'],e:'Tasiemczycy zapobiegamy, jedząc przebadane i dobrze ugotowane mięso.'},
+{l:2,q:'Najczęstsze objawy tasiemczycy to:',o:['bóle brzucha, nudności, chudnięcie, osłabienie','swędzenie okolic odbytu w nocy','gorączka ponad 40°C i obrzęk twarzy','kaszel podczas wędrówki larw przez płuca'],e:'Tasiemczyca: bóle brzucha, nudności, chudnięcie, osłabienie, biegunki lub zaparcia.'},
+{l:2,s:1,q:'Wypławek tygrysi wyrządza szkody w akwariach, ponieważ:',o:['odżywia się ikrą ryb i narybkiem','wysysa krew ryb','zatyka filtry','wywołuje tasiemczycę u ryb'],e:'Wypławek tygrysi zjada ikrę i narybek.'},
+{l:2,s:1,q:'Jakie znaczenie dla człowieka mają płazińce pasożytnicze?',o:['Wywołują choroby zwierząt hodowlanych, np. świń i bydła, powodując straty w hodowli.','Spulchniają glebę na polach.','Są wykorzystywane w leczeniu chorób układu krążenia.','Są hodowane jako pokarm dla ryb.'],e:'Płazińce pasożytnicze powodują choroby zwierząt hodowlanych i ludzi.'},
+{l:2,s:1,q:'Płazińce drapieżne, np. wypławki, w przyrodzie:',o:['polują na drobne bezkręgowce i same są pokarmem większych drapieżników','tworzą próchnicę w glebie','oczyszczają wodę z mułu','zapylają rośliny wodne'],e:'Wypławki polują na drobne bezkręgowce i zjadają ikrę, a same są pokarmem innych zwierząt.'},
+
+// ---------- 3. NICIENIE ----------
+{l:3,q:'Nazwa „nicienie” pochodzi od tego, że ich ciało:',o:['jest wydłużone i przypomina nić','jest płaskie jak liść','składa się z pierścieni','jest pokryte nićmi szczecinek'],e:'Ciało nicieni jest wydłużone i przypomina nić.'},
+{l:3,q:'Nicienie żyją:',o:['we wszystkich środowiskach wodnych i lądowych oraz w organizmach roślin i zwierząt','tylko w organizmie człowieka','tylko w wodach słonych','tylko w glebie'],e:'Nicienie są wszędzie – nawet w gorących źródłach.'},
+{l:3,q:'Ciało nicieni jest:',o:['wydłużone, nitkowate, zwykle zwężone na końcach','płaskie i zbudowane z członów','podzielone na segmenty','parasolowate'],e:'Nicienie mają wydłużone, nitkowate ciało, zwężone na końcach.'},
+{l:3,q:'Ciało nicieni chroni:',o:['gruby oskórek','nabłonek z rzęskami','cienki oskórek pokryty śluzem','galaretowata substancja'],e:'Gruby oskórek jest odporny na szkodliwe substancje i enzymy trawienne.'},
+{l:3,q:'U nicieni pasożytniczych gruby oskórek:',o:['chroni przed enzymami trawiennymi żywiciela','służy do przyczepiania się do jelita','pozwala wchłaniać pokarm','wytwarza nowe człony'],e:'Oskórek jest doskonałą ochroną przed enzymami trawiennymi żywiciela.'},
+{l:3,q:'Węgorek octowy:',o:['żyje w fermentujących owocach i occie winnym, odżywia się bakteriami','pasożytuje w jelicie grubym dzieci','żyje w mięśniach świń','jest drapieżnikiem morskim'],e:'Węgorek octowy to niepasożytniczy nicień, ok. 2 mm, zjada bakterie.'},
+{l:3,q:'Wybierz nazwę gatunku, który należy do nicieni.',o:['glista ludzka','wypławek tygrysi','pijawka lekarska','tasiemiec uzbrojony'],e:'Glista ludzka to nicień. Wypławek i tasiemiec to płazińce, pijawka – pierścienica.'},
+{l:3,q:'Które zwierzęta należą do nicieni?',o:['glista ludzka, owsik ludzki, włosień spiralny','tasiemiec, wypławek, glista','dżdżownica, pijawka, nereida','owsik, pijawka, tasiemiec'],e:'Najczęstsze nicienie pasożytujące u człowieka: glista, owsik, włosień.'},
+{l:3,q:'Glista ludzka pasożytuje w:',o:['jelicie cienkim człowieka','jelicie grubym człowieka','mięśniach człowieka','skórze człowieka'],e:'Glista ludzka żyje w jelicie cienkim.'},
+{l:3,q:'Samice glisty ludzkiej osiągają długość:',o:['do 35 cm','ok. 1 cm','ok. 4 mm','ok. 2 m'],e:'Samice glisty mają do 35 cm, samce są nieco mniejsze.'},
+{l:3,q:'Owsik ludzki występuje w:',o:['jelicie grubym człowieka, najczęściej u dzieci','jelicie cienkim świni','mięśniach dzików','płucach człowieka'],e:'Owsik żyje w jelicie grubym, najczęściej u dzieci.'},
+{l:3,q:'Najczęstszą drogą zarażenia owsicą jest:',o:['połknięcie jaj owsika z rąk lub przedmiotów codziennego użytku','zjedzenie surowego mięsa świni','ukąszenie przez komara','picie mleka'],e:'Jaja owsika przenoszą się na rękach i przedmiotach – to „choroba brudnych rąk”.'},
+{l:3,q:'Charakterystycznym objawem owsicy jest:',o:['swędzenie okolic odbytu nasilające się w nocy','gorączka ponad 40°C','obrzęk twarzy','kaszel'],e:'Samice owsika nocą składają jaja przy odbycie, co wywołuje swędzenie.'},
+{l:3,q:'Samice owsika składają jaja:',o:['nocą, w okolicach odbytu','w mięśniach','w płucach','w glebie'],e:'Dzieci drapią się i przenoszą jaja na skórę rąk.'},
+{l:3,q:'Który sposób szczególnie chroni przed owsicą?',o:['krótkie obcinanie paznokci i mycie zabawek z podwórka','jedzenie tylko gotowanego mięsa','picie przegotowanej wody','unikanie kąpieli w jeziorach'],e:'Pod długimi paznokciami zostają jaja owsika.'},
+{l:3,q:'Dorosłe owsiki mają średnio:',o:['ok. 1 cm długości','ok. 35 cm długości','ok. 2 m długości','ok. 15 cm długości'],e:'Owsiki są małe – ok. 1 cm.'},
+{l:3,q:'Czym rozwój pasożytniczych nicieni różni się od rozwoju tasiemców?',o:['Larwy i dorosłe nicienie żyją w organizmie jednego żywiciela.','Nicienie potrzebują dwóch żywicieli.','Nicienie nie mają larw.','Nicienie rozwijają się tylko w wodzie.'],e:'Nicienie – jeden żywiciel; tasiemce – żywiciel pośredni i ostateczny.'},
+{l:3,q:'Człowiek zaraża się nicieniami najczęściej:',o:['drogą pokarmową','przez skórę podczas kąpieli','drogą kropelkową','przez ukąszenia owadów'],e:'Najczęściej przez połknięcie jaj lub zjedzenie larw.'},
+{l:3,q:'Która choroba NIE jest wywoływana przez nicienie?',o:['tasiemczyca','owsica','glistnica','włośnica'],e:'Tasiemczycę wywołują tasiemce, czyli płazińce.'},
+{l:3,q:'Owsicę nazywa się „chorobą brudnych rąk”, ponieważ:',o:['jaja owsika przenoszą się z rąk do ust','owsiki żyją na skórze rąk','zarażamy się przez dotykanie zwierząt','owsiki wywołują wysypkę na dłoniach'],e:'Nieumyte ręce przenoszą jaja owsika do ust.'},
+{l:3,s:1,q:'Nazwy chorób glistnica, owsica i włośnica pochodzą od:',o:['gatunku nicienia, który je wywołuje','nazwiska odkrywcy','narządu, który atakują','objawów choroby'],e:'Glistnica – glista, owsica – owsik, włośnica – włosień.'},
+{l:3,s:1,q:'Do zarażenia glistnicą dochodzi najczęściej przez:',o:['zjedzenie warzyw, owoców lub wody z jajami glisty','zjedzenie surowego mięsa świni','ukąszenie pijawki','zjedzenie niedogotowanej wołowiny'],e:'Glistnica – połknięcie jaj glisty z wodą, warzywami lub owocami.'},
+{l:3,s:1,q:'Przez który narząd wędrują m.in. larwy glisty ludzkiej?',o:['płuca','mięśnie','skórę','mózg'],e:'Larwy glisty wędrują przez narządy, m.in. płuca, a potem wracają do jelita cienkiego.'},
+{l:3,s:1,q:'W czasie wędrówki larw glisty występują przede wszystkim zaburzenia pracy:',o:['układu oddechowego','układu krążenia','skóry','narządów zmysłów'],e:'Larwy glisty wędrują m.in. przez płuca.'},
+{l:3,s:1,q:'Jaja glisty ludzkiej dostają się do gleby:',o:['wraz z kałem człowieka','z krwią','przez skórę','z oddechem'],e:'Samice składają jaja w jelicie, a te z kałem trafiają do gleby.'},
+{l:3,s:1,q:'Jak zapobiegać glistnicy?',o:['Myć ręce oraz dokładnie myć owoce i warzywa przed jedzeniem.','Jeść tylko mięso przebadane przez weterynarza.','Unikać kąpieli w stawach.','Nie jeść ryb.'],e:'Jaja glisty są w pokarmie (warzywa, owoce, woda) – trzeba je dokładnie myć.'},
+{l:3,s:1,q:'Człowiek może zarazić się włośnicą przez:',o:['jedzenie surowego mięsa dzika','jedzenie smażonej wołowiny','niestaranne mycie rąk','picie nieprzegotowanej wody'],e:'Włośnica – surowe lub niedogotowane mięso świni lub dzika z larwami włośnia.'},
+{l:3,s:1,q:'Larwy włośnia spiralnego w organizmie żywiciela:',o:['docierają z krwią do mięśni, zwijają się w spiralę i otaczają torebką','żyją w jelicie grubym','wydostają się z kałem do gleby','wędrują do płuc, a potem do jelita'],e:'Samica w jelicie rodzi larwy, które z krwią trafiają do mięśni.'},
+{l:3,s:1,q:'Które objawy są typowe dla włośnicy?',o:['gorączka ponad 40°C, silne bóle mięśni, obrzęk twarzy','swędzenie okolic odbytu w nocy','zaburzenia koncentracji i niespokojny sen','chudnięcie i zaparcia'],e:'Włośnica jest wyjątkowo groźna – może doprowadzić do śmierci.'},
+{l:3,s:1,q:'Żywicielem włośnia spiralnego są:',o:['człowiek i inne ssaki mięsożerne, m.in. dziki, świnie, szczury','tylko człowiek','krowy i owce','ryby słodkowodne'],e:'Włosień żyje w organizmie człowieka i wielu ssaków.'},
+{l:3,s:1,q:'Jak zapobiegać włośnicy?',o:['Jeść mięso przebadane weterynaryjnie, kupione w sklepie, nie na targowisku.','Myć owoce i warzywa.','Obcinać krótko paznokcie.','Pić tylko przegotowaną wodę.'],e:'Przebadane mięso nie zawiera larw włośnia.'},
+{l:3,s:1,q:'Nicienie, które nie są pasożytami, w przyrodzie:',o:['rozkładają szczątki w glebie i przyczyniają się do tworzenia próchnicy','zapylają kwiaty','oczyszczają krew zwierząt','budują rafy koralowe'],e:'Nicienie niepasożytnicze są pokarmem innych zwierząt i tworzą próchnicę.'},
+{l:3,s:1,q:'Buraki zarażone mątwikiem (nicieniem) mają:',o:['zdeformowane korzenie zawierające mniej cukru','grubsze korzenie z większą ilością cukru','czerwone liście','więcej nasion'],e:'Mątwik żeruje na korzeniach i zmniejsza plony.'},
+{l:3,s:1,q:'Nicienie pasożytujące u bydła powodują m.in., że:',o:['krowy wytwarzają mniej mleka','krowy szybciej rosną','mięso krowy zawiera wągry','krowy chorują na tasiemczycę'],e:'Nicienie mają dla człowieka przede wszystkim negatywne znaczenie.'},
+
+// ---------- 4. PIERŚCIENICE ----------
+{l:4,q:'Charakterystyczną cechą pierścienic jest:',o:['podział ciała na segmenty (pierścienie)','płaskie ciało','nitkowate ciało bez segmentów','obecność komórek parzydełkowych'],e:'Pierścienice mają ciało zbudowane z krótkich odcinków – segmentów.'},
+{l:4,q:'Większość pierścienic żyje:',o:['w wodach mórz i oceanów','w glebie','w wodach słodkich','w organizmach zwierząt'],e:'Większość pierścienic jest morska; niektóre żyją w wodach słodkich i w glebie.'},
+{l:4,q:'Ciało pierścienic pokrywa:',o:['cienki oskórek oraz warstwa śluzu','gruby oskórek bez śluzu','nabłonek z rzęskami','muszla'],e:'Ochronny oskórek pierścienic jest pokryty warstwą śluzu.'},
+{l:4,q:'Szczecinki pierścienic najczęściej:',o:['ułatwiają poruszanie się','służą do oddychania','służą do przyczepiania się do żywiciela','magazynują pokarm'],e:'Pęki sztywnych szczecinek zaczepiają się o podłoże.'},
+{l:4,q:'Dżdżownica ziemna odżywia się:',o:['szczątkami organizmów – jest destruentem','krwią kręgowców','drobnymi bezkręgowcami – jest drapieżnikiem','bakteriami w occie'],e:'Dżdżownica jest destruentem.'},
+{l:4,q:'Ciało dżdżownicy ziemnej jest zbudowane z około:',o:['100 segmentów','10 segmentów','1000 segmentów','4 segmentów'],e:'Dżdżownica ma do 35 cm i ok. 100 segmentów.'},
+{l:4,q:'Siodełko dżdżownicy odgrywa ważną rolę podczas:',o:['rozmnażania płciowego','oddychania','trawienia','drążenia korytarzy'],e:'Siodełko uczestniczy w rozmnażaniu płciowym.'},
+{l:4,q:'Zwężony przód ciała dżdżownicy:',o:['ułatwia drążenie korytarzy w glebie','służy do wysysania krwi','zawiera oczy i czułki','wytwarza nowe człony'],e:'Zwężony przód ciała ułatwia drążenie korytarzy w glebie.'},
+{l:4,q:'Warstwa śluzu u dżdżownicy:',o:['chroni ciało przed uszkodzeniami i ułatwia przemieszczanie się w glebie','trawi glebę','służy do rozmnażania','magazynuje wodę na zimę'],e:'Śluz chroni ciało i ułatwia poruszanie się w glebie.'},
+{l:4,q:'Które zdanie o dżdżownicy ziemnej jest prawdziwe?',o:['Nie ma głowy, a jej segmenty mają pęki szczecinek.','Ma głowę z dwiema parami oczu.','Ma dwie przyssawki.','Żyje w słonej wodzie.'],e:'Dżdżownica nie ma głowy; prawie całe ciało to jednakowe segmenty ze szczecinkami.'},
+{l:4,q:'Pijawka lekarska żyje:',o:['w słodkich wodach, głównie jezior i stawów','w glebie i ściółce','w wodach mórz','w jelicie ryb'],e:'Pijawka lekarska żyje w płytkich, stojących wodach słodkich.'},
+{l:4,q:'Pijawki są w większości:',o:['pasożytami zewnętrznymi, które żywią się krwią kręgowców','pasożytami wewnętrznymi jelita','destruentami','roślinożercami'],e:'Pijawki to pasożyty zewnętrzne.'},
+{l:4,q:'Charakterystyczną cechą pijawek jest obecność:',o:['dwóch przyssawek na obu końcach ciała','pęków szczecinek','wyodrębnionej głowy z czułkami','haczyków na główce'],e:'Pijawki mają dwie przyssawki; nie mają głowy, wyrostków ani szczecinek.'},
+{l:4,q:'Szczęki pijawki lekarskiej służą do:',o:['nacinania skóry żywiciela','rozdrabniania liści','drążenia korytarzy','chwytania drobnych bezkręgowców'],e:'Otwór gębowy w przedniej przyssawce ma szczęki do nacinania skóry.'},
+{l:4,q:'Dzięki uchyłkom przewodu pokarmowego pijawka lekarska:',o:['może przeżyć nawet dwa lata bez pobierania pokarmu','może oddychać pod wodą','szybciej pływa','może żyć na lądzie'],e:'Uchyłki magazynują krew żywiciela.'},
+{l:4,q:'Wybierz przystosowanie pijawki lekarskiej do pasożytniczego trybu życia.',o:['przyssawki i ostre szczęki','pęki szczecinek','siodełko','gruby oskórek odporny na enzymy'],e:'Pijawki pobierają pokarm dzięki ostrym szczękom i przyssawkom.'},
+{l:4,q:'Pierścienice lądowe, np. dżdżownice, są pokarmem m.in.:',o:['kretów, ryjówek, szpaków i kosów','krów i świń','pijawek','wypławków'],e:'Dżdżownice są podstawowym pożywieniem kreta.'},
+{l:4,q:'Dżdżownice są pożyteczne dla rolnika, ponieważ:',o:['spulchniają glebę i przyczyniają się do powstawania próchnicy','zjadają szkodniki roślin','zapylają rośliny','zapobiegają krzepnięciu krwi'],e:'Drążą korytarze (spulchniają glebę) i jako destruenty tworzą próchnicę.'},
+{l:4,q:'Pierścienice żyjące na dnie zbiorników i odżywiające się szczątkami organizmów:',o:['uczestniczą w oczyszczaniu wód','zatruwają wodę','powodują zakwit glonów','wywołują choroby ryb'],e:'Np. rureczniki zjadają szczątki w mule.'},
+{l:4,q:'Rureczniki są hodowane przez człowieka jako:',o:['pokarm dla ryb akwariowych','lekarstwo na choroby krwi','przynęta na dziki','nawóz do ogrodu'],e:'Rureczniki to pokarm dla ryb akwariowych.'},
+{l:4,q:'Ze śliny pijawek pozyskuje się substancje, które:',o:['zapobiegają krzepnięciu krwi','przyspieszają krzepnięcie krwi','zabijają bakterie w jelicie','leczą owsicę'],e:'Stosuje się je w leczeniu chorób układu krążenia.'},
+{l:4,q:'Pijawka lekarska jest wykorzystywana w leczeniu chorób:',o:['układu krążenia','układu oddechowego','skóry','układu pokarmowego'],e:'Substancje ze śliny pijawek zapobiegają krzepnięciu krwi.'},
+{l:4,q:'Negatywne znaczenie pierścienic dla człowieka to np.:',o:['straty w hodowli ryb powodowane przez pijawki','niszczenie upraw buraków','wywoływanie owsicy','zatruwanie gleby'],e:'Pijawki odżywiające się krwią ryb powodują straty w hodowli.'},
+{l:4,q:'Pijawka rybia przytwierdza się do:',o:['skóry, skrzeli lub płetw żywiciela','jelita cienkiego człowieka','korzeni roślin wodnych','dna zbiornika'],e:'Pijawka rybia pasożytuje na rybach.'},
+{l:4,q:'Robaki palolo to:',o:['pierścienice żyjące wśród raf koralowych, uważane za przysmak','nicienie żyjące w occie','płazińce pasożytujące u ryb','meduzy Oceanu Spokojnego'],e:'Palolo to pierścienice z Oceanu Spokojnego.'},
+{l:4,q:'Największą dżdżownicą na świecie jest dżdżownica australijska. Osiąga ona około:',o:['1 m długości','35 cm długości','10 cm długości','5 m długości'],e:'Dżdżownica australijska ma ok. 1 m.'},
+{l:4,s:1,q:'Nereida różnokolorowa żyje:',o:['w słonych wodach mórz, także Bałtyku','w glebie','w jeziorach i stawach','w jelicie ryb'],e:'Nereida żyje na dnie mórz, także Morza Bałtyckiego.'},
+{l:4,s:1,q:'Nereida różnokolorowa odżywia się jako:',o:['drapieżnik polujący na drobne bezkręgowce','pasożyt wysysający krew','destruent zjadający szczątki','roślinożerca'],e:'Duża część morskich pierścienic to drapieżniki.'},
+{l:4,s:1,q:'W odróżnieniu od innych pierścienic, pierścienice morskie:',o:['mają wyodrębnioną głowę z licznymi narządami zmysłów','nie mają szczecinek','mają dwie przyssawki','nie mają segmentów'],e:'Pierścienice morskie mają głowę, a na niej narządy zmysłów.'},
+{l:4,s:1,q:'Na głowie nereidy znajdują się:',o:['dwie pary oczu, czułki i wąsy','przyssawki i haczyki','szczęki do nacinania skóry','siodełko'],e:'Czułki i wąsy odbierają bodźce dotykowe i zapachowe.'},
+{l:4,s:1,q:'Do pierścienic żyjących w Polsce należą:',o:['dżdżownica ziemna, nereida różnokolorowa, pijawka lekarska','dżdżownica, glista ludzka, tasiemiec','pijawka, owsik, wypławek','nereida, meduza, palolo'],e:'Glista i owsik to nicienie, tasiemiec i wypławek – płazińce.'},
+{l:4,s:1,q:'Wyrostki ciała z licznymi szczecinkami pozwalają pierścienicom morskim:',o:['pełzać po dnie, drążyć tunele lub swobodnie pływać','przyczepiać się do żywiciela','wysysać krew','oddychać powietrzem'],e:'Morskie pierścienice prowadzą aktywny tryb życia dzięki wyrostkom.'},
+
+// ---------- 5. PORÓWNANIE GRUP ----------
+{l:5,q:'Które zwierzę NIE jest pierścienicą?',o:['glista ludzka','dżdżownica ziemna','pijawka lekarska','rurecznik'],e:'Glista ludzka to nicień – mimo podobnej nazwy do dżdżownicy.'},
+{l:5,q:'Który zestaw zawiera wyłącznie płazińce?',o:['tasiemiec uzbrojony, wypławek','tasiemiec, glista ludzka','wypławek, pijawka','owsik, włosień'],e:'Płazińce: tasiemce i wypławki.'},
+{l:5,q:'Ciało pokryte grubym oskórkiem, nitkowate i niepodzielone na segmenty mają:',o:['nicienie','pierścienice','płazińce','parzydełkowce'],e:'To opis nicieni.'},
+{l:5,q:'Ciało podzielone na segmenty i pokryte oskórkiem ze śluzem mają:',o:['pierścienice','nicienie','płazińce','tasiemce'],e:'To opis pierścienic.'},
+{l:5,q:'Pasożytem zewnętrznym jest:',o:['pijawka lekarska','tasiemiec uzbrojony','owsik ludzki','glista ludzka'],e:'Pijawka przyczepia się z zewnątrz; pozostałe żyją w jelicie.'},
+{l:5,q:'Który pasożyt żyje w jelicie GRUBYM człowieka?',o:['owsik ludzki','glista ludzka','tasiemiec uzbrojony','tasiemiec nieuzbrojony'],e:'Owsik – jelito grube; glista i tasiemce – jelito cienkie.'},
+{l:5,q:'Które zwierzę jest drapieżnikiem?',o:['wypławek','tasiemiec','dżdżownica','węgorek octowy'],e:'Wypławki polują za pomocą gardzieli. Dżdżownica to destruent, węgorek zjada bakterie.'},
+{l:5,q:'Które zwierzę żyjące w glebie jest destruentem?',o:['dżdżownica ziemna','pijawka lekarska','wypławek','tasiemiec'],e:'Dżdżownica odżywia się szczątkami organizmów.'},
+{l:5,s:1,q:'Do pierścienic NIE należy:',o:['meduza','nereida','dżdżownica','pijawka'],e:'Meduza to parzydełkowiec.'},
+];
+
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+const QS=BANK.filter(q=>VARIANT==='A'||!q.s);
+const USED=[...new Set(QS.map(q=>q.l))];
+let sel=new Set(USED), count=20, list=[], idx=0, score=0, answers=[];
+
+$('variantInfo').innerHTML=VARIANT==='A'
+  ?'Biologia kl. 6, dział II · <b>Wariant A – cały materiał</b> (razem z fragmentami oznaczonymi ✂)'
+  :'Biologia kl. 6, dział II · <b>Wariant B – bez materiału oznaczonego nożyczkami ✂</b> (tylko podstawa programowa)';
+
+function renderChips(){
+  const box=$('lessonChips'); box.innerHTML='';
+  const all=document.createElement('button');
+  all.className='chip'+(sel.size===USED.length?' on':''); all.textContent='Wszystkie';
+  all.onclick=()=>{sel=sel.size===USED.length?new Set():new Set(USED);renderChips();};
+  box.appendChild(all);
+  USED.forEach(n=>{
+    const b=document.createElement('button');
+    b.className='chip'+(sel.has(n)?' on':'');
+    const k=QS.filter(q=>q.l===n).length;
+    b.textContent=`${n<5?n+'. ':''}${LESSONS[n]} (${k})`;
+    b.onclick=()=>{sel.has(n)?sel.delete(n):sel.add(n);renderChips();};
+    box.appendChild(b);
+  });
+  upd();
+}
+const pool=()=>QS.filter(q=>sel.has(q.l));
+function upd(){const n=pool().length;$('avail').textContent=`Pytań w puli: ${n}`;$('go').disabled=$('printBtn').disabled=n===0;}
+$('countChips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+  $('countChips').querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');count=+b.dataset.v;});
+
+/* losowanie z zachowaniem proporcji tematów */
+function pick(n){
+  const p=pool(); if(n>=p.length)return shuffle(p);
+  const by={}; shuffle(p).forEach(q=>(by[q.l]=by[q.l]||[]).push(q));
+  const out=[]; const keys=Object.keys(by);
+  while(out.length<n){for(const k of keys){if(out.length<n&&by[k].length)out.push(by[k].pop());}}
+  return shuffle(out);
+}
+const prep=q=>{const ord=shuffle(q.o.map((_,i)=>i));return{...q,ord};};
+
+function start(qs){
+  list=qs.map(prep); idx=0; score=0; answers=[];
+  $('start').classList.add('hidden');$('result').classList.add('hidden');$('quiz').classList.remove('hidden');
+  show();
+}
+function show(){
+  const q=list[idx];
+  $('qnum').textContent=`Pytanie ${idx+1} z ${list.length}`;
+  $('qscore').textContent=`Punkty: ${score}`;
+  $('bar').style.width=(idx/list.length*100)+'%';
+  const b=$('qlesson'); b.className='badge'+(q.s?' sc':''); b.textContent=LESSONS[q.l]+(q.s?' · ✂':'');
+  $('qtext').textContent=q.q;
+  const box=$('answers'); box.innerHTML='';
+  q.ord.forEach((oi,k)=>{const el=document.createElement('button');el.className='ans';el.dataset.v=oi;
+    el.innerHTML=`<span class="let">${'ABCD'[k]}</span><span>${q.o[oi]}</span>`;el.onclick=()=>answer(oi);box.appendChild(el);});
+  $('fb').className='fb';$('fb').innerHTML='';
+  $('next').disabled=true;$('next').textContent=idx===list.length-1?'Zobacz wynik ▶':'Dalej ▶';
+}
+function answer(v){
+  const q=list[idx],btns=[...$('answers').children]; if(btns[0].disabled)return;
+  const ok=v===0; if(ok)score++; answers.push({q,v,ok});
+  btns.forEach(b=>{b.disabled=true;const bv=+b.dataset.v;if(bv===0)b.classList.add('right');else if(bv===v)b.classList.add('wrong');});
+  $('fb').className='fb '+(ok?'ok':'bad');
+  $('fb').innerHTML=`<b>${ok?'✅ Dobrze!':'❌ Niestety źle.'} Poprawna odpowiedź: ${q.o[0]}</b>${q.e}`;
+  $('qscore').textContent=`Punkty: ${score}`;$('next').disabled=false;$('next').focus();
+}
+function grade(p){
+  if(p>=0.96)return['Celujący (6)','Mistrzostwo! 🏆'];
+  if(p>=0.86)return['Bardzo dobry (5)','Świetnie! 🌟'];
+  if(p>=0.71)return['Dobry (4)','Dobrze – jeszcze trochę powtórki.'];
+  if(p>=0.51)return['Dostateczny (3)','Przejrzyj błędy i spróbuj jeszcze raz.'];
+  if(p>=0.31)return['Dopuszczający (2)','Warto wrócić do powtórki.'];
+  return['Niedostateczny (1)','Nie poddawaj się – przeczytaj powtórkę i spróbuj ponownie!'];
+}
+function finish(){
+  $('quiz').classList.add('hidden');$('result').classList.remove('hidden');
+  const n=answers.length||1,p=score/n,[g,m]=grade(p);
+  $('rScore').textContent=`${score} / ${answers.length}`;
+  $('rGrade').textContent=`${Math.round(p*100)}% · ${g}`;$('rMsg').textContent=m;
+  const per={};answers.forEach(a=>{const r=per[a.q.l]=per[a.q.l]||{ok:0,n:0};r.n++;if(a.ok)r.ok++;});
+  $('perLesson').innerHTML=Object.keys(per).sort().map(l=>{const r=per[l],pc=Math.round(r.ok/r.n*100);
+    return `<div style="margin:8px 0"><div class="meta"><span>${LESSONS[l]}</span><span>${r.ok}/${r.n}</span></div><div class="progress" style="margin:4px 0"><div style="width:${pc}%;background:${pc>=70?'var(--true)':pc>=50?'#d99a1e':'var(--false)'}"></div></div></div>`;}).join('');
+  const bad=answers.filter(a=>!a.ok);
+  $('retryBad').classList.toggle('hidden',!bad.length);$('mistCard').classList.toggle('hidden',!bad.length);
+  $('mist').innerHTML=bad.map(a=>`<div class="mist"><div><b>${a.q.q}</b></div>
+    <div>Twoja odpowiedź: <span class="bad">${a.q.o[a.v]}</span><br>Poprawna: <span class="ok">${a.q.o[0]}</span></div>
+    <div class="small">${a.q.e}</div></div>`).join('');
+}
+
+/* wersja do druku */
+function printTest(){
+  const qs=pick(count).map(prep);
+  const pts=qs.length;
+  const th=[[.96,'celujący'],[.86,'bardzo dobry'],[.71,'dobry'],[.51,'dostateczny'],[.31,'dopuszczający']];
+  const scale=th.map(([p,g])=>`${Math.ceil(p*pts)}+ pkt – ${g}`).join(' · ')+` · poniżej ${Math.ceil(.31*pts)} – niedostateczny`;
+  $('print').innerHTML=`
+  <div class="phead"><div><b>Sprawdzian: Od parzydełkowców do pierścienic</b><br>Biologia kl. 6 · ${VARIANT==='A'?'Wariant A – cały materiał':'Wariant B – podstawa programowa'}</div>
+  <div>Imię i nazwisko: ____________________<br>Klasa: ______ Data: __________</div></div>
+  <p>Zaznacz jedną poprawną odpowiedź w każdym zadaniu. Każde zadanie – 1 pkt (razem ${pts} pkt).</p>
+  ${qs.map((q,i)=>`<div class="pq"><b>${i+1}. ${q.q}</b><ol>${q.ord.map(oi=>`<li>${q.o[oi]}</li>`).join('')}</ol></div>`).join('')}
+  <p><b>Wynik: ______ / ${pts} pkt &nbsp; Ocena: __________</b></p>
+  <div class="key"><h3>Klucz odpowiedzi – ${VARIANT==='A'?'wariant A':'wariant B'}</h3>
+  <table><tr>${qs.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr>
+  <tr>${qs.map(q=>`<td><b>${'ABCD'[q.ord.indexOf(0)]}</b></td>`).join('')}</tr></table>
+  <p style="font-size:11px">Skala ocen: ${scale}</p>
+  <ol style="font-size:11px">${qs.map(q=>`<li>${q.o[0]} – ${q.e}</li>`).join('')}</ol></div>`;
+  window.print();
+}
+
+renderChips();
+$('go').onclick=()=>start(pick(count));
+$('printBtn').onclick=printTest;
+$('next').onclick=()=>{idx++;idx<list.length?show():finish();};
+$('quit').onclick=()=>{if(!answers.length){location.reload();return;}finish();};
+$('again').onclick=()=>{$('result').classList.add('hidden');$('start').classList.remove('hidden');};
+$('retryBad').onclick=()=>start(answers.filter(a=>!a.ok).map(a=>a.q));
+document.addEventListener('keydown',e=>{
+  if($('quiz').classList.contains('hidden'))return;
+  const btns=[...$('answers').children],k=e.key.toLowerCase();
+  if(btns.length&&!btns[0].disabled){let i='abcd'.indexOf(k);if(i<0)i='1234'.indexOf(k);if(i>=0&&btns[i])btns[i].click();}
+  else if(e.key==='Enter'&&document.activeElement!==$('next'))$('next').click();
+});
+</script>
+</body>
+</html>
