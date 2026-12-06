@@ -7,13 +7,13 @@
 <style>
 :root{
   --bg:#f4f6f8; --card:#fff; --ink:#1c2830; --muted:#5b6a74; --line:#d9e1e7;
-  --bio:#2f8f5b; --geo:#1d5a9e;
+  --bio:#2f8f5b; --geo:#1d5a9e; --ger:#c0392b;
   --rev:#7a5bb5; --rev-soft:#ece6f7;
   --test:#b3531f; --test-soft:#fdf0e6;
 }
 @media (prefers-color-scheme: dark){:root{
   --bg:#10161b; --card:#18222a; --ink:#e3eaee; --muted:#93a4ae; --line:#2b3a45;
-  --bio:#5fc28c; --geo:#6fa6e6;
+  --bio:#5fc28c; --geo:#6fa6e6; --ger:#ef7f73;
   --rev:#b39ae6; --rev-soft:#2b2440;
   --test:#e89a6b; --test-soft:#3a2619;
 }}
@@ -100,6 +100,19 @@ const SUBJECTS = [
         pages: [
           { name: "Test: mapa polityczna Europy", type: "test",
             href: "Geografia/Polityczna mapa Europy/test-geografia-kl6-mapa-europy.html" },
+        ],
+      },
+    ],
+  },
+  {
+    name: "Niemiecki", icon: "🇩🇪", color: "--ger",
+    topics: [
+      {
+        title: "Czasowniki haben, sein i spójnik denn",
+        meta: "Język niemiecki kl. 6",
+        pages: [
+          { name: "Quiz: haben, sein i denn", type: "test",
+            href: "Niemiecki/6-niemiecki-quiz-haben-sein-denn.html" },
         ],
       },
     ],

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz: haben, sein i denn</title>
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--ink:#1d2433;--mut:#5b6578;--pri:#2f5fd0;--pri2:#e6edfc;--ok:#1b8a4b;--okbg:#e2f6ea;--bad:#c4302b;--badbg:#fde8e7;--line:#d9dfec;--warn:#fff4cf;--h:#1d4ed8;--s:#c2410c}
+@media (prefers-color-scheme:dark){:root{--bg:#141823;--card:#1d2333;--ink:#e8ecf5;--mut:#9aa5bd;--pri:#7ea2ff;--pri2:#26304a;--ok:#5fd18c;--okbg:#19362a;--bad:#ff8a84;--badbg:#3d2022;--line:#33405c;--warn:#3b3517;--h:#7ea2ff;--s:#ff9a6b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--pri);color:#fff;padding:16px 18px}
+header h1{margin:0;font-size:1.35rem}header p{margin:4px 0 0;font-size:.92rem;opacity:.92}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto}
+nav a{white-space:nowrap;text-decoration:none;color:var(--pri);background:var(--pri2);padding:6px 14px;border-radius:99px;font-weight:600;font-size:.9rem}
+main{max-width:880px;margin:0 auto;padding:12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+h2{margin:0 0 6px;color:var(--pri);font-size:1.2rem}
+.box{background:var(--pri2);border-left:5px solid var(--pri);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+button{font:inherit;cursor:pointer;border:1px solid var(--pri);background:var(--card);color:var(--pri);border-radius:10px;padding:6px 14px;font-weight:600}
+button.primary{background:var(--pri);color:#fff}
+.opt{margin:3px 4px 3px 0}.opt.sel{background:var(--pri);color:#fff}
+.q{padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+.q.ok{background:var(--okbg);border-color:var(--ok)}.q.bad{background:var(--badbg);border-color:var(--bad)}
+.q .t{font-weight:600;margin-bottom:4px}
+.pl{color:var(--mut);font-size:.9rem;font-style:italic}
+input[type=text]{font:inherit;padding:4px 8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:7.5em}
+input.wide{width:100%}
+.why{display:block;margin-top:5px;padding:6px 10px;background:var(--warn);border-left:5px solid #e0a800;border-radius:6px;font-size:.92rem;color:var(--ink)}
+.fix{display:block;color:var(--ok);font-weight:700;margin-top:4px}
+.score{font-weight:700}
+.h{color:var(--h);font-weight:800}.s{color:var(--s);font-weight:800}
+#chars{position:fixed;right:10px;bottom:10px;z-index:9;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;display:flex;gap:4px;box-shadow:0 2px 8px #0003}
+#chars button{padding:2px 12px;font-size:1.1rem}
+.tbl{border-collapse:collapse;font-size:.9rem;margin:6px 0}.tbl td,.tbl th{border:1px solid var(--line);padding:3px 9px;text-align:left}.tbl th{background:var(--pri2)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Quiz: haben, sein i denn</h1>
+  <p>Deutsch kl. 6 · wybór haben/sein · odmiana przez osoby · łączenie zdań spójnikiem denn</p>
+</header>
+<nav><a href="#a">A. Wybierz haben / sein</a><a href="#b">B. Wpisz formę</a><a href="#c">C. Połącz denn</a></nav>
+<main>
+<section id="a">
+  <h2>A. Który czasownik i jaka forma?</h2>
+  <div class="box">W zdaniu w Perfekcie brakuje pomocnika. Wybierz <b>właściwy czasownik</b> (<span class="h">haben</span> albo <span class="s">sein</span>) i <b>właściwą formę</b> dla osoby. Pomyśl: czy to <b>ruch</b>? → sein. Jeśli nie → haben.</div>
+  <div id="boxA"></div>
+  <div class="row"><button class="primary" id="chkA">Sprawdź</button><button id="newA">Nowy zestaw</button><span class="score" id="scA"></span></div>
+</section>
+
+<section id="b">
+  <h2>B. Wpisz odpowiednią formę</h2>
+  <div class="box">Wpisz tylko jedno słowo: właściwą formę czasownika <span class="h">haben</span> (mieć) albo <span class="s">sein</span> (być) dla podanej osoby.
+    <table class="tbl"><tr><th></th><th>ich</th><th>du</th><th>er/sie/es</th><th>wir</th><th>ihr</th><th>sie/Sie</th></tr><tr><td class="h">haben</td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td></tr><tr><td class="s">sein</td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td></tr></table>
+    <span class="pl">Tabelka jest pusta – wypełnij ją z pamięci!</span></div>
+  <div id="boxB"></div>
+  <div class="row"><button class="primary" id="chkB">Sprawdź</button><button id="newB">Nowy zestaw</button><span class="score" id="scB"></span></div>
+</section>
+
+<section id="c">
+  <h2>C. Połącz dwa zdania spójnikiem denn</h2>
+  <div class="box"><b>Jak to zrobić?</b> 1) Zostaw pierwsze zdanie. 2) Postaw <b>przecinek</b> i napisz <b>denn</b>. 3) Dopisz drugie zdanie <b>bez zmiany szyku</b> (osoba, potem czasownik). 4) Jeśli w drugim zdaniu powtarza się imię lub „moja siostra”, możesz zamienić je na <b>er / sie</b>. Pamiętaj: <i>denn</i> = „bo, ponieważ”.<br>Przykład: <i>Ich bin müde. Ich habe lange gespielt.</i> → <b>Ich bin müde, denn ich habe lange gespielt.</b></div>
+  <div id="boxC"></div>
+  <div class="row"><button class="primary" id="chkC">Sprawdź</button><button id="newC">Nowy zestaw</button><span class="score" id="scC"></span></div>
+</section>
+</main>
+<div id="chars"><button>ä</button><button>ö</button><button>ü</button><button>ß</button></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const norm=s=>s.toLowerCase().replace(/ß/g,"ss").replace(/[.!?,;:„”"]/g,"").replace(/\s+/g," ").trim();
+
+/* --- dane: odmiana --- */
+const FORMS={haben:{ich:"habe",du:"hast",er:"hat",wir:"haben",ihr:"habt",sie_pl:"haben"},sein:{ich:"bin",du:"bist",er:"ist",wir:"sind",ihr:"seid",sie_pl:"sind"}};
+const PERS={ich:"ich (ja)",du:"du (ty)",er:"er / sie / es (on / ona / ono)",wir:"wir (my)",ihr:"ihr (wy)",sie_pl:"sie (oni)"};
+const PLF={haben:{ich:"ja mam",du:"ty masz",er:"on / ona / ono ma",wir:"my mamy",ihr:"wy macie",sie_pl:"oni mają"},sein:{ich:"ja jestem",du:"ty jesteś",er:"on / ona / ono jest",wir:"my jesteśmy",ihr:"wy jesteście",sie_pl:"oni są"}};
+const PROMPTS={ich:"ich",du:"du",er:"er",wir:"wir",ihr:"ihr",sie_pl:"sie (oni)"};
+
+/* --- A: zdania z Perfektem --- */
+// [zdanie z ___, osoba, haben/sein, powód, tłumaczenie]
+const A=[
+["Ich ___ gestern Pizza gegessen.","ich","haben","essen (jeść) to nie ruch","Wczoraj zjadłem pizzę."],
+["Wir ___ nach Hause gegangen.","wir","sein","gehen (iść) to ruch","Poszliśmy do domu."],
+["Er ___ ein Buch gelesen.","er","haben","lesen (czytać) to nie ruch","On przeczytał książkę."],
+["Du ___ nach Spanien geflogen.","du","sein","fliegen (lecieć) to ruch","Poleciałeś do Hiszpanii."],
+["Ihr ___ Hausaufgaben gemacht.","ihr","haben","machen (robić) to nie ruch","Odrobiliście zadanie domowe."],
+["Sie (ona) ___ eine Postkarte geschrieben.","er","haben","schreiben (pisać) to nie ruch","Ona napisała pocztówkę."],
+["Ich ___ im Meer geschwommen.","ich","sein","schwimmen (pływać) to ruch","Pływałem w morzu."],
+["Anna ___ spät nach Hause gekommen.","er","sein","kommen (przychodzić) to ruch","Anna wróciła późno do domu."],
+["Die Kinder ___ im Park gelaufen.","sie_pl","sein","laufen (biegać) to ruch","Dzieci biegały w parku."],
+["Wir ___ Fußball gespielt.","wir","haben","spielen (grać) to nie ruch","Graliśmy w piłkę."],
+["Du ___ Musik gehört.","du","haben","hören (słuchać) to nie ruch","Słuchałeś muzyki."],
+["Ihr ___ mit dem Bus gefahren.","ihr","sein","fahren (jechać) to ruch","Pojechaliście autobusem."],
+["Tom ___ um 7 Uhr aufgestanden.","er","sein","aufstehen (wstawać) to zmiana pozycji i ruch","Tom wstał o 7."],
+["Meine Eltern ___ einen Film gesehen.","sie_pl","haben","sehen (widzieć) to nie ruch","Moi rodzice obejrzeli film."],
+["Ich ___ meine Tasche vergessen.","ich","haben","vergessen (zapominać) to nie ruch","Zapomniałem torby."],
+["Du ___ in die Schule gegangen.","du","sein","gehen (iść) to ruch","Poszedłeś do szkoły."],
+["Wir ___ Cornflakes gegessen.","wir","haben","essen (jeść) to nie ruch","Jedliśmy płatki."],
+["Er ___ Saft getrunken.","er","haben","trinken (pić) to nie ruch","On wypił sok."],
+["Mein Opa ___ ein Lied gesungen.","er","haben","singen (śpiewać) to nie ruch","Mój dziadek zaśpiewał piosenkę."],
+["Ich ___ ins Kino gegangen.","ich","sein","gehen (iść) to ruch","Poszedłem do kina."],
+["Die Mädchen ___ ein Geschenk bekommen.","sie_pl","haben","bekommen (dostawać) to nie ruch","Dziewczynki dostały prezent."],
+["Ihr ___ nach Berlin gefahren.","ihr","sein","fahren (jechać) to ruch","Pojechaliście do Berlina."]
+];
+
+/* --- B: formy przez osoby (z podmiotem) --- */
+const Bsubj=[["ich","ich"],["du","du"],["er","er"],["er","sie (ona)"],["er","es"],["wir","wir"],["ihr","ihr"],["sie_pl","sie (oni)"],["er","Anna"],["er","Tom"],["sie_pl","die Kinder"],["sie_pl","meine Eltern"],["wir","Tom und ich"],["ihr","du und Tom"],["er","mein Bruder"],["sie_pl","Anna und Tom"]];
+
+/* --- C: denn --- */
+// [zdanie1, zdanie2, [poprawne odpowiedzi], tłumaczenie, wskazówka]
+const Cc=[
+["Ich bin müde.","Ich habe lange Fußball gespielt.",["Ich bin müde, denn ich habe lange Fußball gespielt."],"Jestem zmęczony, bo długo grałem w piłkę.",""],
+["Ich bleibe zu Hause.","Ich bin krank.",["Ich bleibe zu Hause, denn ich bin krank."],"Zostaję w domu, bo jestem chory.",""],
+["Wir gehen nicht schwimmen.","Das Wetter ist schlecht.",["Wir gehen nicht schwimmen, denn das Wetter ist schlecht."],"Nie idziemy pływać, bo pogoda jest zła.",""],
+["Tom ist traurig.","Tom hat seine Tasche vergessen.",["Tom ist traurig, denn er hat seine Tasche vergessen.","Tom ist traurig, denn Tom hat seine Tasche vergessen."],"Tom jest smutny, bo zapomniał torby.","Zamień drugie „Tom” na „er”."],
+["Anna ist glücklich.","Anna hat ein Geschenk bekommen.",["Anna ist glücklich, denn sie hat ein Geschenk bekommen.","Anna ist glücklich, denn Anna hat ein Geschenk bekommen."],"Anna jest szczęśliwa, bo dostała prezent.","Zamień drugie „Anna” na „sie”."],
+["Ich gehe nicht ins Kino.","Ich muss lernen.",["Ich gehe nicht ins Kino, denn ich muss lernen."],"Nie idę do kina, bo muszę się uczyć.","Modalny „muss” zostaje na 2. miejscu, „lernen” na końcu."],
+["Wir sind ins Kino gegangen.","Das Wetter war schlecht.",["Wir sind ins Kino gegangen, denn das Wetter war schlecht."],"Poszliśmy do kina, bo pogoda była zła.",""],
+["Ich habe keinen Hunger.","Ich habe schon gegessen.",["Ich habe keinen Hunger, denn ich habe schon gegessen."],"Nie jestem głodny, bo już jadłem.",""],
+["Meine Schwester ist müde.","Meine Schwester hat lange gelernt.",["Meine Schwester ist müde, denn sie hat lange gelernt.","Meine Schwester ist müde, denn meine Schwester hat lange gelernt."],"Moja siostra jest zmęczona, bo długo się uczyła.","Zamień drugie „meine Schwester” na „sie”."],
+["Ich war nicht in der Schule.","Ich war krank.",["Ich war nicht in der Schule, denn ich war krank."],"Nie byłem w szkole, bo byłem chory.",""],
+["Mein Bruder ist glücklich.","Mein Bruder hat ein Geschenk bekommen.",["Mein Bruder ist glücklich, denn er hat ein Geschenk bekommen.","Mein Bruder ist glücklich, denn mein Bruder hat ein Geschenk bekommen."],"Mój brat jest szczęśliwy, bo dostał prezent.","Zamień „mein Bruder” na „er”."],
+["Wir sind spät nach Hause gekommen.","Wir haben Squash gespielt.",["Wir sind spät nach Hause gekommen, denn wir haben Squash gespielt."],"Wróciliśmy późno do domu, bo graliśmy w squasha.",""],
+["Du bist traurig.","Du hast deinen Schlüssel vergessen.",["Du bist traurig, denn du hast deinen Schlüssel vergessen."],"Jesteś smutny, bo zapomniałeś klucza.",""],
+["Ich kann nicht kommen.","Ich muss Hausaufgaben machen.",["Ich kann nicht kommen, denn ich muss Hausaufgaben machen."],"Nie mogę przyjść, bo muszę odrobić lekcje.","Dwa modalne: „kann” i „muss” – każdy na 2. miejscu w swoim zdaniu."],
+["Die Kinder sind müde.","Die Kinder haben Fußball gespielt.",["Die Kinder sind müde, denn sie haben Fußball gespielt.","Die Kinder sind müde, denn die Kinder haben Fußball gespielt."],"Dzieci są zmęczone, bo grały w piłkę.","Zamień „die Kinder” na „sie”."]
+];
+
+/* --- silnik --- */
+function el(tag,html,cls){const e=document.createElement(tag);if(html!=null)e.innerHTML=html;if(cls)e.className=cls;return e}
+function mark(q,ok,fixHtml,whyHtml){q.classList.toggle("ok",ok);q.classList.toggle("bad",!ok);q.querySelectorAll(".fix,.why").forEach(x=>x.remove());if(!ok){if(fixHtml)q.append(el("span","✔ "+fixHtml,"fix"));if(whyHtml)q.append(el("span","💡 "+whyHtml,"why"))}}
+let last=null;
+document.addEventListener("focusin",e=>{if(e.target.matches("input[type=text]"))last=e.target});
+document.querySelectorAll("#chars button").forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{if(!last)return;const i=last,s=i.selectionStart,e=i.selectionEnd;i.value=i.value.slice(0,s)+b.textContent+i.value.slice(e);i.focus();i.selectionStart=i.selectionEnd=s+1}});
+
+/* A */
+let setA=[];
+function buildA(){
+  const box=$("boxA");box.innerHTML="";$("scA").textContent="";
+  setA=pick(A,12).map(x=>{
+    const [txt,p,aux,why,pl]=x;const other=aux==="haben"?"sein":"haben";
+    const ok=FORMS[aux][p];
+    const cand=[ok];
+    const add=f=>{if(f&&!cand.includes(f))cand.push(f)};
+    // ten sam czasownik, inna osoba
+    shuffle(Object.keys(FORMS[aux])).forEach(k=>{if(cand.length<2)add(FORMS[aux][k])});
+    // drugi czasownik, ta sama osoba
+    add(FORMS[other][p]);
+    // drugi czasownik, inna osoba
+    shuffle(Object.keys(FORMS[other])).forEach(k=>{if(cand.length<4)add(FORMS[other][k])});
+    shuffle(Object.keys(FORMS[aux])).forEach(k=>{if(cand.length<4)add(FORMS[aux][k])});
+    return {txt,p,aux,why,pl,ok,opts:shuffle(cand.slice(0,4)),sel:null};
+  });
+  setA.forEach((s,i)=>{
+    const q=el("div",null,"q");s.q=q;
+    q.append(el("div",`${i+1}. ${s.txt.replace("___","<b>_____</b>")} <span class="pl">${s.pl}</span>`,"t"));
+    s.opts.forEach(o=>{const b=el("button",o,"opt");b.onclick=()=>{s.sel=o;q.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel")};q.append(b)});
+    box.append(q);
+  });
+}
+$("chkA").onclick=()=>{
+  let ok=0;
+  setA.forEach(s=>{
+    const good=s.sel===s.ok;if(good)ok++;
+    const verb=s.aux==="haben"?'<span class="h">haben</span>':'<span class="s">sein</span>';
+    mark(s.q,good,s.txt.replace("___",`<b>${s.ok}</b>`),
+      `${s.why} → pomocnik: ${verb}. Podmiot to <b>${PERS[s.p]}</b>, więc forma: <b>${s.ok}</b> (${PLF[s.aux][s.p]}). ${s.sel&&s.sel!==s.ok?`Wybrałeś „<b>${s.sel}</b>” – to ${Object.keys(FORMS.haben).some(k=>FORMS.haben[k]===s.sel)&&!Object.keys(FORMS.sein).some(k=>FORMS.sein[k]===s.sel)?"forma <i>haben</i>":Object.keys(FORMS.sein).some(k=>FORMS.sein[k]===s.sel)&&!Object.keys(FORMS.haben).some(k=>FORMS.haben[k]===s.sel)?"forma <i>sein</i>":"forma innej osoby"}, ale tu pasuje inna.`:""}`);
+  });
+  $("scA").textContent=`Wynik: ${ok}/${setA.length}`+(ok===setA.length?" 🎉":"");
+};
+$("newA").onclick=buildA;
+
+/* B */
+let setB=[];
+function buildB(){
+  const box=$("boxB");box.innerHTML="";$("scB").textContent="";
+  const combos=[];Bsubj.forEach(s=>["haben","sein"].forEach(v=>combos.push({p:s[0],subj:s[1],verb:v})));
+  setB=pick(combos,12);
+  setB.forEach((s,i)=>{
+    const q=el("div",null,"q");s.q=q;
+    q.append(el("span",`${i+1}. <b>${s.subj}</b> `));
+    const inp=el("input");inp.type="text";inp.autocomplete="off";inp.spellcheck=false;inp.autocapitalize="off";s.inp=inp;q.append(inp);
+    q.append(el("span",` &nbsp;(<span class="${s.verb==="haben"?"h":"s"}">${s.verb}</span> – ${s.verb==="haben"?"mieć":"być"})`));
+    box.append(q);
+  });
+}
+$("chkB").onclick=()=>{
+  let ok=0;
+  setB.forEach(s=>{
+    const exp=FORMS[s.verb][s.p],good=norm(s.inp.value)===norm(exp);if(good)ok++;
+    const typed=norm(s.inp.value);
+    let extra="";
+    const allH=Object.values(FORMS.haben),allS=Object.values(FORMS.sein);
+    if(typed&&(allH.includes(typed)||allS.includes(typed))){
+      extra=allH.includes(typed)&&!allS.includes(typed)?`Wpisałeś formę <i>haben</i> („${typed}”)`:allS.includes(typed)&&!allH.includes(typed)?`Wpisałeś formę <i>sein</i> („${typed}”)`:`Wpisałeś „${typed}”`;
+      extra+=`, ale tu potrzebna jest forma czasownika <b>${s.verb}</b> dla <b>${PERS[s.p]}</b>. `;
+    }else if(typed)extra=`Nie ma takiej formy („${typed}”). `;
+    mark(s.q,good,`${s.subj} <b>${exp}</b>`,`${extra}${s.subj} = ${PERS[s.p]} → <b>${s.verb}: ${exp}</b> (${PLF[s.verb][s.p]}). Ucz się całego wiersza: ${Object.values(FORMS[s.verb]).join(" – ")}.`);
+  });
+  $("scB").textContent=`Wynik: ${ok}/${setB.length}`+(ok===setB.length?" 🎉":"");
+};
+$("newB").onclick=buildB;
+
+/* C */
+let setC=[];
+function buildC(){
+  const box=$("boxC");box.innerHTML="";$("scC").textContent="";
+  setC=pick(Cc,8);
+  setC.forEach((s,i)=>{
+    const q=el("div",null,"q");s.q=q;
+    q.append(el("div",`${i+1}. <b>${s[0]}</b><br><b>${s[1]}</b><br><span class="pl">${s[3]}</span>${s[4]?`<br><span class="pl">💬 ${s[4]}</span>`:""}`,"t"));
+    const inp=el("input");inp.type="text";inp.className="wide";inp.autocomplete="off";inp.spellcheck=false;inp.autocapitalize="off";inp.placeholder="Napisz połączone zdanie z denn…";s.inp=inp;q.append(inp);
+    box.append(q);
+  });
+}
+$("chkC").onclick=()=>{
+  let ok=0;
+  setC.forEach(s=>{
+    const raw=s.inp.value.trim(),n=norm(raw);
+    const okWords=s[2].some(a=>norm(a)===n);
+    const hasComma=/,\s*denn\b/i.test(raw);
+    const good=okWords&&hasComma;if(good)ok++;
+    let why="";
+    if(!raw)why="Napisz całe zdanie. ";
+    else if(!/denn/i.test(raw))why="Brakuje słówka <b>denn</b> („bo”). ";
+    else if(okWords&&!hasComma)why="Prawie dobrze – brakuje <b>przecinka przed denn</b>! ";
+    else if(/denn\s+\S+\s+\S+/i.test(raw)&&!okWords)why="Sprawdź szyk po denn: tak jak w zwykłym zdaniu – <b>osoba, potem czasownik</b> (np. „denn ich bin…”), a czasownik nie wędruje na koniec. ";
+    else why="Sprawdź każde słowo i pisownię. ";
+    mark(s.q,good,s[2][0],`${why}Wzór: <b>Zdanie 1, denn + zdanie 2</b> (zdanie 2 bez przestawiania). ${s[4]||""}`);
+  });
+  $("scC").textContent=`Wynik: ${ok}/${setC.length}`+(ok===setC.length?" 🎉":"");
+};
+$("newC").onclick=buildC;
+
+buildA();buildB();buildC();
+</script>
+</body>
+</html>
